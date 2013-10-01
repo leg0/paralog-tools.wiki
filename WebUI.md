@@ -9,7 +9,8 @@ Web UI is a simple visualization tool for Paralog database. It was motivated by 
 1. Copy your paralog file to the same directory, rename it ``db.xml.gz`` and then do ``gunzip db.xml.gz`` (or you can use the upload .pmz file feature).
 1. Review the .py files and set the paths for upload directory and database directory.
 1. Modify the logbook title (find YOUR NAME in index.html)
+1. Compile module.ts. You need a [typescript](http://www.typescriptlang.org/) compiler to do that or you can paste the code in module.ts to http://www.typescriptlang.org/Playground/ and save the result to module.js.
 
-TODO: easier configuration
-TODO: easier install
-TODO: security - log in to upload database, etc. workaround - make upload non-executable, when not using it.
+* TODO: easier configuration
+* TODO: easier install
+* TODO: security - log in to upload database, etc. workaround - make upload non-executable, when not using it.
