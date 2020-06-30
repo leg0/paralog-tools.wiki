@@ -61,4 +61,9 @@ Example:
 |offset|length|example|description|
 |---:|---:|---|----|
 |0|2|04D5|Jump number|
-|2|998| ... | ? |
+|2|2| ? | ? |
+|4|2| FFFF | ? |
+|6|2| ? | ? |
+|8|2| FFFF | ? |
+|10|988| ... | Looks like a list of pressure measurements. Decimal value about 6000 seems to correspond to about 4km and value 9000 to about 1km |
+|998|2| ? | ? |
