@@ -34,6 +34,19 @@ Example: `04B3 3068 1152 00 31 0A 06 06 07E5 0075 008F 0073 0077 006D 0082 0069 
 | 17 | 13 | 00730077006D00820069007100 | ? |
 
 ### Long record
+
+|offset|length|example|description|
+|---:|---:|---|----|
+|0|2|04D5|Jump number|
+|2|2| 03EB | calibration value? |
+|4|2| FFFF | ? |
+|6|2| 0383 | calibration value? |
+|8|2| FFFF | ? |
+|10|494*2| ... | Looks like a list of 494 pressure measurements. What's the measurement interval? |
+|998|2| ? | ? |
+
+Decimal value about 6000 in the pressure measurements list seems to correspond to about 4km and value 9000 to about 1km. Based on the results with [this calculator](https://www.mide.com/air-pressure-at-altitude-calculator), my guess is that the unit of the values is 10Pa. The interval is still unclear.
+
 Example: 
 
 `04D503EBFFFF0383FFFF17931791178E178C178B178817851782177F177D177B1779177A177A177C177C177F1784178A1791
@@ -56,14 +69,3 @@ Example:
 20FC2101210421072108210C21112118211E2124212A212F2137213E2146214E2156215E2165216E2176217E2186218F2198
 21A121AC21B721C221CB21D421DC21E421EC21F522012209220E2216221F2228223022392242224B2255225F226A22752280
 22892292229B22A622B022B922C322CD22D422DB22E322ED22F322F822FE2304230A230E231223162319231B231E232003E9`
-
-
-|offset|length|example|description|
-|---:|---:|---|----|
-|0|2|04D5|Jump number|
-|2|2| 03EB | calibration value? |
-|4|2| FFFF | ? |
-|6|2| 0383 | calibration value? |
-|8|2| FFFF | ? |
-|10|988| ... | Looks like a list of pressure measurements. Decimal value about 6000 seems to correspond to about 4km and value 9000 to about 1km. My guess is that the unit of the values is 10Pa. |
-|998|2| ? | ? |
