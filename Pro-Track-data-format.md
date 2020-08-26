@@ -9,6 +9,8 @@ In the following table the offsets and lengths are in units of 2 hexadecimal dig
 
 |offset|length |description |
 |-------:|--------:|-------------|
+|10   |1 | First digit of serial number |
+|11   |2  | ? |
 |13   |6  | Serial number. The example data contains 03 0C 0D 21 27 4B, which Paralog interprets as 3-312-13-33-39-75-202. Where the first 3 and 202 in the end come from is unknown. 03 0C => 312, 0D => 13, 21 => 33, 27 => 39, 4B => 75|
 |300| 200*30 | Short records of last 200 jumps. |
 |6300|10*1000| Long records of last 10 jumps. |
@@ -20,12 +22,11 @@ Example: `04B3 3068 1152 00 31 0A 06 06 07E5 0075 008F 0073 0077 006D 0082 0069 
 
 |offset|length|example|description|
 |---:|---:|---|----|
-| 0 | 2 | 04B3 | Jump number. |
+| 0 | 2 | 04B3 | Jump number. 0xFF is not used in jump number values. jump number 255 is not 0x00ff, but is instead 0x1000 |
 | 2 | 2 | 3068 | Exit altitude in feet. |
 | 4 | 2 | 1152 | Opening altitude in feet. |
-| 6 | 1 | 00 | ? |
-| 7 | 1 | 31 | Delay in seconds. |
-| 8 | 1 | 0A | ? |
+| 7 | 2 | 31 | Delay in seconds. |
+| 8 | 1 | 0A | Jump type 0 = ?, 1=Profile1, 2=Profile2, 3=AFF, 4=Tan, 5=Stu, 6=Pho, 7=4way, 8=8way, 9=free, 10=slo, 11=spc |
 | 9 | 1 | 06 | Day |
 | 10 | 1 | 06 | Month |
 | 11 | 2 | 07E5 | ? |
@@ -37,13 +38,13 @@ Example: `04B3 3068 1152 00 31 0A 06 06 07E5 0075 008F 0073 0077 006D 0082 0069 
 
 |offset|length|example|description|
 |---:|---:|---|----|
-|0|2|04D5|Jump number|
-|2|2| 03EB | calibration value? |
+|0|2| 04D5 | Jump number |
+|2|2| 03EB | Presure at sea level in kPa |
 |4|2| FFFF | ? |
-|6|2| 0383 | calibration value? |
+|6|2| 0383 | Temperature at sea level in 0.1F?  |
 |8|2| FFFF | ? |
-|10|494*2| ... | Looks like a list of 494 pressure measurements. What's the measurement interval? |
-|998|2| ? | ? |
+|10|494*2| ... | A list of 494 pressure measurements. Pressure in kPa. Measurement frequency 4Hz. |
+|998|2| 03E9 | Number of bytes in the record.  |
 
 Decimal value about 6000 in the pressure measurements list seems to correspond to about 4km and value 9000 to about 1km. Based on the results with [this calculator](https://www.mide.com/air-pressure-at-altitude-calculator), my guess is that the unit of the values is 10Pa. The interval is still unclear.
 
